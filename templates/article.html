@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{TITLE}}｜台股筆記 TaiguNotes</title>
+<meta name="description" content="{{DESC}}">
+<link rel="canonical" href="https://taigunotes.com/posts/{{SLUG}}/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:url" content="https://taigunotes.com/posts/{{SLUG}}/">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="{{DATE}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="site">
+<div class="wrap">
+<a href="/" class="logo" aria-label="台股筆記 首頁">
+<span class="logo-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="9" width="3" height="8" rx="1" fill="#fff"/><rect x="8.5" y="5" width="3" height="12" rx="1" fill="#ff5a5f"/><rect x="14" y="2" width="3" height="15" rx="1" fill="#fff"/></svg></span>
+台股筆記<small class="mono">TaiguNotes</small>
+</a>
+<button class="menu-btn" aria-label="開啟選單" onclick="document.getElementById('mainNav').classList.toggle('open')">☰</button>
+<nav class="main" id="mainNav">
+<a href="/#latest" class="on">最新筆記</a>
+<a href="/#categories">分類</a>
+<a href="/about/">關於</a>
+<a href="/#contact">聯絡</a>
+</nav>
+</div>
+</header>
+<main>
+<div class="page-head">
+<div class="wrap">
+<span class="eyebrow">{{CAT}}</span>
+<h1>{{TITLE}}</h1>
+<p>{{SUB}}</p>
+<p class="post-meta"><time datetime="{{DATE}}">{{DATE_ZH}}</time> · 閱讀約 {{READ}} 分鐘</p>
+</div>
+</div>
+<div class="wrap">
+<article class="doc">
+{{BODY}}
+<section class="sources">
+<h2>資料來源</h2>
+<ul>{{SOURCES}}</ul>
+<div class="callout"><p>本文為個人學習筆記，數字以撰寫當日（{{DATE_ZH}}）可取得的公開資料為準，不構成任何投資建議或買賣邀約。詳見<a href="/disclaimer/">免責聲明</a>。發現錯誤歡迎來信：<a href="mailto:contact@taigunotes.com">contact@taigunotes.com</a></p></div>
+<h2>其他筆記</h2>
+<div class="more-notes">{{OTHERS}}</div>
+</section>
+</article>
+</div>
+</main>
+<footer class="site">
+<div class="wrap">
+<div class="row">
+<div><strong style="color:var(--ink)">台股筆記 TaiguNotes</strong> · © <span id="year">2026</span></div>
+<nav>
+<a href="/about/">關於我</a>
+<a href="/privacy/">隱私權政策</a>
+<a href="/disclaimer/">免責聲明</a>
+<a href="/#contact">聯絡</a>
+</nav>
+</div>
+<p class="disclaimer"><strong>免責聲明：</strong>本網站所有內容僅為個人學習筆記與資訊分享，不構成任何投資建議或買賣邀約。投資涉及風險，請依自身狀況獨立判斷並自負盈虧。</p>
+</div>
+</footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

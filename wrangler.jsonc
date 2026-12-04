@@ -1,0 +1,9 @@
+{
+  // Cloudflare Workers Builds deploys this on every push to main.
+  // Custom domains (taigunotes.com, www) are managed in the dashboard;
+  // "routes" is intentionally left out so deploys never touch them.
+  "name": "taigunotes",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true
+}

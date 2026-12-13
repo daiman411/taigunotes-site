@@ -4,7 +4,7 @@
 Usage (from repo root):
     python3 tools/publish_daily.py drafts/daily/YYYY-MM-DD
 
-The folder must contain:
+Run tools/daily_report.py first; it writes these into the folder:
     meta.json   {"date": "YYYY-MM-DD", "title": "...", "desc": "...", "sub": "...", "card": "..."}
     body.html   the public report body (a <div class="dash">…</div>)
     sources.json  ["source 1", "source 2", ...]
@@ -18,7 +18,7 @@ import html, json, pathlib, re, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 WEEK = "一二三四五六日"
-BANNED = ["今日預測", "盤中操作紀律", "淨多頭曝險上限", "保留 80% 現金", "買進", "賣出建議", "目標價"]
+BANNED = ["今日預測", "盤中操作紀律", "曝險上限", "% 現金", "嚴禁", "買進", "賣出建議", "目標價", "加碼", "減碼"]
 
 
 def main():

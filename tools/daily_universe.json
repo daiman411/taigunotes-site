@@ -1,0 +1,284 @@
+{
+ "note": "Alpha-Stream v2.1 固定追蹤的九大產業與 45 檔個股（順序固定，不得刪減）。market: TWSE 上市 / TPEx 上櫃。",
+ "industries": [
+  {
+   "key": "sec",
+   "name": "網路與資訊安全",
+   "stocks": [
+    {
+     "code": "7765",
+     "name": "中華資安",
+     "market": "TWSE"
+    },
+    {
+     "code": "6690",
+     "name": "安碁資訊",
+     "market": "TPEx"
+    },
+    {
+     "code": "3029",
+     "name": "零壹",
+     "market": "TWSE"
+    },
+    {
+     "code": "6214",
+     "name": "精誠",
+     "market": "TWSE"
+    },
+    {
+     "code": "6245",
+     "name": "立端",
+     "market": "TPEx"
+    }
+   ]
+  },
+  {
+   "key": "tel",
+   "name": "內需電信與公用事業",
+   "stocks": [
+    {
+     "code": "2412",
+     "name": "中華電",
+     "market": "TWSE"
+    },
+    {
+     "code": "3045",
+     "name": "台灣大",
+     "market": "TWSE"
+    },
+    {
+     "code": "4904",
+     "name": "遠傳",
+     "market": "TWSE"
+    },
+    {
+     "code": "8926",
+     "name": "台汽電",
+     "market": "TWSE"
+    },
+    {
+     "code": "9908",
+     "name": "大台北",
+     "market": "TWSE"
+    }
+   ]
+  },
+  {
+   "key": "fin",
+   "name": "全球金融與銀行",
+   "stocks": [
+    {
+     "code": "2881",
+     "name": "富邦金",
+     "market": "TWSE"
+    },
+    {
+     "code": "2882",
+     "name": "國泰金",
+     "market": "TWSE"
+    },
+    {
+     "code": "2891",
+     "name": "中信金",
+     "market": "TWSE"
+    },
+    {
+     "code": "2886",
+     "name": "兆豐金",
+     "market": "TWSE"
+    },
+    {
+     "code": "2890",
+     "name": "永豐金",
+     "market": "TWSE"
+    }
+   ]
+  },
+  {
+   "key": "air",
+   "name": "航空與觀光",
+   "stocks": [
+    {
+     "code": "2618",
+     "name": "長榮航",
+     "market": "TWSE"
+    },
+    {
+     "code": "2610",
+     "name": "華航",
+     "market": "TWSE"
+    },
+    {
+     "code": "2646",
+     "name": "星宇航空",
+     "market": "TWSE"
+    },
+    {
+     "code": "6757",
+     "name": "台灣虎航",
+     "market": "TWSE"
+    },
+    {
+     "code": "2731",
+     "name": "雄獅",
+     "market": "TWSE"
+    }
+   ]
+  },
+  {
+   "key": "shp",
+   "name": "貨櫃與海運",
+   "stocks": [
+    {
+     "code": "2603",
+     "name": "長榮",
+     "market": "TWSE"
+    },
+    {
+     "code": "2609",
+     "name": "陽明",
+     "market": "TWSE"
+    },
+    {
+     "code": "2615",
+     "name": "萬海",
+     "market": "TWSE"
+    },
+    {
+     "code": "2606",
+     "name": "裕民",
+     "market": "TWSE"
+    },
+    {
+     "code": "2637",
+     "name": "慧洋-KY",
+     "market": "TWSE"
+    }
+   ]
+  },
+  {
+   "key": "pet",
+   "name": "大宗石化與塑膠",
+   "stocks": [
+    {
+     "code": "6505",
+     "name": "台塑化",
+     "market": "TWSE"
+    },
+    {
+     "code": "1301",
+     "name": "台塑",
+     "market": "TWSE"
+    },
+    {
+     "code": "1303",
+     "name": "南亞",
+     "market": "TWSE"
+    },
+    {
+     "code": "1326",
+     "name": "台化",
+     "market": "TWSE"
+    },
+    {
+     "code": "1304",
+     "name": "台聚",
+     "market": "TWSE"
+    }
+   ]
+  },
+  {
+   "key": "ai",
+   "name": "AI 與半導體",
+   "stocks": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "market": "TWSE"
+    },
+    {
+     "code": "2454",
+     "name": "聯發科",
+     "market": "TWSE"
+    },
+    {
+     "code": "3711",
+     "name": "日月光投控",
+     "market": "TWSE"
+    },
+    {
+     "code": "2408",
+     "name": "南亞科",
+     "market": "TWSE"
+    },
+    {
+     "code": "2344",
+     "name": "華邦電",
+     "market": "TWSE"
+    }
+   ]
+  },
+  {
+   "key": "pcb",
+   "name": "電腦週邊與 PCB",
+   "stocks": [
+    {
+     "code": "2317",
+     "name": "鴻海",
+     "market": "TWSE"
+    },
+    {
+     "code": "2308",
+     "name": "台達電",
+     "market": "TWSE"
+    },
+    {
+     "code": "3017",
+     "name": "奇鋐",
+     "market": "TWSE"
+    },
+    {
+     "code": "2383",
+     "name": "台光電",
+     "market": "TWSE"
+    },
+    {
+     "code": "2368",
+     "name": "金像電",
+     "market": "TWSE"
+    }
+   ]
+  },
+  {
+   "key": "sol",
+   "name": "太陽能與低軌衛星",
+   "stocks": [
+    {
+     "code": "3491",
+     "name": "昇達科",
+     "market": "TPEx"
+    },
+    {
+     "code": "3576",
+     "name": "聯合再生",
+     "market": "TWSE"
+    },
+    {
+     "code": "3691",
+     "name": "碩禾",
+     "market": "TPEx"
+    },
+    {
+     "code": "6443",
+     "name": "元晶",
+     "market": "TWSE"
+    },
+    {
+     "code": "5483",
+     "name": "中美晶",
+     "market": "TPEx"
+    }
+   ]
+  }
+ ]
+}

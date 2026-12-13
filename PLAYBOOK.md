@@ -1,6 +1,6 @@
 # 台股筆記 每週更新手冊（PLAYBOOK）
 
-每週五晚上（台北時間）寫四篇文章、推上 https://taigunotes.com 。
+每週五晚上（台北時間）寫四篇文章、推上 https://taigunotes.com 。（每日盤前報告另見 `DAILY_PLAYBOOK.md`。）
 本 repo 推到 `main` 後，Cloudflare Workers Builds 會自動部署（約 1–3 分鐘）。
 **不需要、也不可以登入 Cloudflare 或 GitHub 網頁**；發布只靠 `git push`。
 

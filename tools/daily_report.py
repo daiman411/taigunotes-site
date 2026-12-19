@@ -106,8 +106,8 @@ def fill_prices(rep, folder):
         if old[0] is not None and (abs(old[0] - p["close"]) > 1e-6 or (old[1] is not None and p["change"] is not None and abs(old[1] - p["change"]) > 1e-6)):
             diff.append(f"{code} {old} -> ({p['close']}, {p['change']})")
         q["close"], q["change"] = p["close"], p["change"]
-        if (q.get("note") or "").startswith(("12/", "收盤價未取得")) and "未取得" in q["note"]:
-            q["note"] = "—"
+        if "未取得" in (q.get("note") or ""):  # drop the stale "price not obtained" clause, keep the facts
+            q["note"] = "；".join(x for x in q["note"].split("；") if "未取得" not in x) or "—"
         n += 1
     d = dt.date.fromisoformat(px["date"])
     rep["price_date"] = f"{d.month}/{d.day}"

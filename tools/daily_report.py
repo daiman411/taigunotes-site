@@ -80,6 +80,47 @@ def check_rules(rep, ma):
         sys.exit("ERROR rule check:\n  " + "\n  ".join(bad))
 
 
+# ───────────────────────── official prices ─────────────────────────
+PRICES = ROOT / "drafts/daily/prices"
+
+
+def fill_prices(rep, folder):
+    """Overwrite report.json stocks close/change with the exchange file for inputs.taiex_date.
+
+    drafts/daily/prices/<T-1>.json is written by the daily-prices GitHub Action (TWSE/TPEx
+    official closes). Exchange data wins over anything typed by hand; notes are kept.
+    report.json is rewritten so the committed file matches what was published.
+    """
+    pf = PRICES / f"{rep['inputs']['taiex_date']}.json"
+    if not pf.exists():
+        print(f"WARN {pf.relative_to(ROOT)} not found: stock prices come from report.json only "
+              "(run the daily-prices workflow for that date, then git pull)")
+        return
+    px = json.loads(pf.read_text(encoding="utf-8"))
+    n, diff = 0, []
+    for code, q in rep["stocks"].items():
+        p = px["stocks"].get(code)
+        if not p or p.get("close") is None:
+            continue
+        old = (q.get("close"), q.get("change"))
+        if old[0] is not None and (abs(old[0] - p["close"]) > 1e-6 or (old[1] is not None and p["change"] is not None and abs(old[1] - p["change"]) > 1e-6)):
+            diff.append(f"{code} {old} -> ({p['close']}, {p['change']})")
+        q["close"], q["change"] = p["close"], p["change"]
+        if (q.get("note") or "").startswith(("12/", "收盤價未取得")) and "未取得" in q["note"]:
+            q["note"] = "—"
+        n += 1
+    d = dt.date.fromisoformat(px["date"])
+    rep["price_date"] = f"{d.month}/{d.day}"
+    miss = [c for c in rep["stocks"] if rep["stocks"][c].get("close") is None]
+    rep["stock_footnote"] = (f"股價與漲跌為 {d.month}/{d.day} 收盤，取自臺灣證券交易所與證券櫃檯買賣中心每日收盤行情。"
+                             + (f"{len(miss)} 檔收盤價未取得（{'、'.join(miss)}）。" if miss else "")
+                             + "標<sup>櫃</sup>者為上櫃股票。")
+    (folder / "report.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"prices: {n}/{len(rep['stocks'])} stocks from {pf.relative_to(ROOT)}; missing {px.get('missing') or 'none'}")
+    for x in diff:
+        print("  NOTE report.json value replaced by exchange data:", x)
+
+
 # ───────────────────────── renderer ─────────────────────────
 def build(rep, uni, priv=None):
     private = priv is not None
@@ -233,6 +274,8 @@ def main():
     uni = json.loads((ROOT / "tools/daily_universe.json").read_text(encoding="utf-8"))
     pj = d / "private.json"
     priv = json.loads(pj.read_text(encoding="utf-8")) if pj.exists() else None
+
+    fill_prices(rep, d)
 
     # completeness checks
     codes = [s["code"] for i in uni["industries"] for s in i["stocks"]]

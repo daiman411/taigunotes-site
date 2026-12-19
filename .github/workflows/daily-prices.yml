@@ -1,0 +1,39 @@
+name: daily-prices
+
+# Official closing prices for the 45 tracked stocks, fetched from TWSE / TPEx after the
+# Taiwan close and committed to drafts/daily/prices/YYYY-MM-DD.json, so the next morning's
+# pre-market report can use them (the report sandbox cannot reach the exchanges).
+on:
+  schedule:
+    - cron: "20 7 * * 1-5"    # 15:20 Asia/Taipei
+    - cron: "40 10 * * 1-5"   # 18:40 Asia/Taipei (retry)
+    - cron: "10 14 * * 1-5"   # 22:10 Asia/Taipei (last retry)
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Trade date YYYY-MM-DD (blank = today, Taipei)"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-prices
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch prices
+        run: python3 tools/fetch_prices.py ${{ github.event.inputs.date }}
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add drafts/daily/prices
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "Daily prices $(ls -t drafts/daily/prices | head -1 | sed 's/.json//')"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push origin HEAD:main && exit 0; sleep 5; done
+          exit 1

@@ -15,6 +15,7 @@
 1. 今天不是台股交易日（週末或國定假日）。可查 `https://openapi.twse.com.tw/v1/holidaySchedule/holidaySchedule`。
 2. `site/daily/<今天>/index.html` 已經存在。
 3. 確認 T-1：今天之前最近一個台股交易日，下面所有「T-1」都指這一天。
+4. `git pull`，確認 `drafts/daily/prices/<T-1>.json` 存在（見 §1 個股那一列）。
 
 ## 1. 資料清單（每一項都要有，查不到就寫「未取得」，絕不編造）
 
@@ -27,8 +28,7 @@
 | 外資台指期未平倉淨空單（口）與增減 | 新頭殼、風傳媒、鉅亨網盤後報導 |
 | 台指期夜盤收盤與漲跌點、台積電期 | 聯合新聞網「期交所夜盤行情」、民視等 |
 | 台積電 T-1 漲跌幅 | STOCK_DAY_ALL（下列） |
-| 45 檔個股（上市） | WebFetch `https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL`，資料很長，要用 offset 0 / 100000 / 200000 / 300000 分段讀，在 prompt 裡列出要的代號 |
-| 45 檔個股（上櫃：6690、6245、3491、3691、5483） | `https://histock.tw/stock/<代號>`（是快取頁，要確認日期是 T-1，不是就標「未取得」）；TPEx openapi 目前連不上 |
+| 45 檔個股（上市＋上櫃） | **自動**：GitHub Actions `daily-prices` 每個交易日 15:20／18:40／22:10（台北）從證交所 MI_INDEX 與櫃買中心抓收盤，存成 `drafts/daily/prices/<T-1>.json`；`daily_report.py` 會自動填入 `stocks` 的 `close`／`change` 並重寫 `stock_footnote`。開工前 `git pull` 確認檔案存在；不存在時用 `gh api -X POST repos/daiman411/taigunotes-site/actions/workflows/daily-prices.yml/dispatches -f ref=main -f inputs[date]=<T-1>` 觸發，約 1 分鐘後再 `git pull`。仍拿不到才寫「未取得」 |
 | 過去 72 小時美國對半導體／輝達／台灣出口合規的調查、聽證、禁令 | WebSearch 新聞（規則 3） |
 | 本週行事曆 | 財報日（美股盤後換算台北時間）、Fed／台灣央行／日銀、重要經濟數據 |
 

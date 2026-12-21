@@ -6,6 +6,9 @@ Every file under site/ becomes one route:
   site/posts/x/index.html     -> /posts/x/
   site/assets/site.css        -> /assets/site.css
 
+It also adds /sitemap.txt (one URL per line, Google's plain-text sitemap
+format), listing every HTML page, so new posts are included automatically.
+
 Usage:  python3 build.py            # writes worker.js, prints hashes
 """
 import hashlib
@@ -28,8 +31,19 @@ def collect():
     return pages
 
 
+def sitemap(pages):
+    urls = []
+    for k in pages:
+        if not k.endswith(".html"):
+            continue
+        path = k[: -len("index.html")] if k.endswith("/index.html") else k
+        urls.append("https://taigunotes.com" + path)
+    return "\n".join(sorted(urls)) + "\n"
+
+
 def main():
     pages = collect()
+    pages["/sitemap.txt"] = sitemap(pages)
     body = json.dumps(pages, ensure_ascii=False, separators=(",", ":"))
     (ROOT / "worker.js").write_text("const F=" + body + ";" + HANDLER, encoding="utf-8")
     full = hashlib.sha256(body.encode("utf-8")).hexdigest()

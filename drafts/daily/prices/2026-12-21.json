@@ -1,15 +1,20 @@
 {
  "date": "2026-12-21",
- "fetched_at": "2026-12-21T15:32:17+08:00",
+ "fetched_at": "2026-12-21T18:46:00+08:00",
  "sources": [
   "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261221&type=ALLBUT0999&response=json",
-  "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQ?date=2026/12/21&response=json | https://www.tpex.org.tw/web/stock/aftertrading/daily_close_quotes/stk_quote_result.php?l=zh-tw&d=115/12/21&o=json :: https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQ?date=2026/12/21&response=json: Expecting value: line 1 column 1 (char 0); https://www.tpex.org.tw/web/stock/aftertrading/daily_close_quotes/stk_quote_result.php?l=zh-tw&d=115/12/21&o=json: HTTP Error 525: <none>"
+  "https://www.tpex.org.tw/web/stock/aftertrading/daily_close_quotes/stk_quote_result.php?l=zh-tw&d=115/12/21&o=json"
  ],
  "stocks": {
   "7765": {
    "name": "中華資安",
    "close": 567.0,
    "change": 51.0
+  },
+  "6690": {
+   "name": "安碁資訊",
+   "close": 366.0,
+   "change": 33.0
   },
   "3029": {
    "name": "零壹",
@@ -20,6 +25,11 @@
    "name": "精誠",
    "close": 211.0,
    "change": 19.0
+  },
+  "6245": {
+   "name": "立端",
+   "close": 154.0,
+   "change": 14.0
   },
   "2412": {
    "name": "中華電",
@@ -196,22 +206,31 @@
    "close": 664.0,
    "change": -16.0
   },
+  "3491": {
+   "name": "昇達科",
+   "close": 1600.0,
+   "change": -40.0
+  },
   "3576": {
    "name": "聯合再生",
    "close": 14.15,
    "change": -0.15
   },
+  "3691": {
+   "name": "碩禾",
+   "close": 132.0,
+   "change": 12.0
+  },
   "6443": {
    "name": "元晶",
    "close": 24.05,
    "change": 0.7
+  },
+  "5483": {
+   "name": "中美晶",
+   "close": 150.0,
+   "change": 5.5
   }
  },
- "missing": [
-  "6690",
-  "6245",
-  "3491",
-  "3691",
-  "5483"
- ]
+ "missing": []
 }

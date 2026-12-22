@@ -1,0 +1,236 @@
+{
+ "date": "2026-12-22",
+ "fetched_at": "2026-12-22T15:27:18+08:00",
+ "sources": [
+  "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261222&type=ALLBUT0999&response=json",
+  "https://www.tpex.org.tw/web/stock/aftertrading/daily_close_quotes/stk_quote_result.php?l=zh-tw&d=115/12/22&o=json"
+ ],
+ "stocks": {
+  "7765": {
+   "name": "中華資安",
+   "close": 614.0,
+   "change": 47.0
+  },
+  "6690": {
+   "name": "安碁資訊",
+   "close": 375.0,
+   "change": 9.0
+  },
+  "3029": {
+   "name": "零壹",
+   "close": 172.5,
+   "change": 1.0
+  },
+  "6214": {
+   "name": "精誠",
+   "close": 214.0,
+   "change": 3.0
+  },
+  "6245": {
+   "name": "立端",
+   "close": 160.0,
+   "change": 6.0
+  },
+  "2412": {
+   "name": "中華電",
+   "close": 172.5,
+   "change": 0.0
+  },
+  "3045": {
+   "name": "台灣大",
+   "close": 126.5,
+   "change": -1.0
+  },
+  "4904": {
+   "name": "遠傳",
+   "close": 102.5,
+   "change": -1.0
+  },
+  "8926": {
+   "name": "台汽電",
+   "close": 56.0,
+   "change": 1.1
+  },
+  "9908": {
+   "name": "大台北",
+   "close": 28.55,
+   "change": -0.05
+  },
+  "2881": {
+   "name": "富邦金",
+   "close": 128.0,
+   "change": -1.5
+  },
+  "2882": {
+   "name": "國泰金",
+   "close": 95.9,
+   "change": -0.6
+  },
+  "2891": {
+   "name": "中信金",
+   "close": 55.1,
+   "change": -0.2
+  },
+  "2886": {
+   "name": "兆豐金",
+   "close": 42.2,
+   "change": -2.15
+  },
+  "2890": {
+   "name": "永豐金",
+   "close": 32.5,
+   "change": -1.55
+  },
+  "2618": {
+   "name": "長榮航",
+   "close": 46.75,
+   "change": -0.9
+  },
+  "2610": {
+   "name": "華航",
+   "close": 21.55,
+   "change": -0.35
+  },
+  "2646": {
+   "name": "星宇航空",
+   "close": 17.3,
+   "change": -0.4
+  },
+  "6757": {
+   "name": "台灣虎航",
+   "close": 53.6,
+   "change": -0.9
+  },
+  "2731": {
+   "name": "雄獅",
+   "close": 132.0,
+   "change": -1.5
+  },
+  "2603": {
+   "name": "長榮",
+   "close": 259.5,
+   "change": -2.5
+  },
+  "2609": {
+   "name": "陽明",
+   "close": 60.8,
+   "change": 0.5
+  },
+  "2615": {
+   "name": "萬海",
+   "close": 105.0,
+   "change": 1.0
+  },
+  "2606": {
+   "name": "裕民",
+   "close": 67.9,
+   "change": 0.0
+  },
+  "2637": {
+   "name": "慧洋-KY",
+   "close": 89.5,
+   "change": 0.2
+  },
+  "6505": {
+   "name": "台塑化",
+   "close": 73.7,
+   "change": 0.7
+  },
+  "1301": {
+   "name": "台塑",
+   "close": 58.6,
+   "change": -2.5
+  },
+  "1303": {
+   "name": "南亞",
+   "close": 191.0,
+   "change": -10.0
+  },
+  "1326": {
+   "name": "台化",
+   "close": 58.3,
+   "change": -1.4
+  },
+  "1304": {
+   "name": "台聚",
+   "close": 9.92,
+   "change": -0.06
+  },
+  "2330": {
+   "name": "台積電",
+   "close": 2145.0,
+   "change": -50.0
+  },
+  "2454": {
+   "name": "聯發科",
+   "close": 3730.0,
+   "change": -100.0
+  },
+  "3711": {
+   "name": "日月光投控",
+   "close": 530.0,
+   "change": -18.0
+  },
+  "2408": {
+   "name": "南亞科",
+   "close": 288.5,
+   "change": -11.0
+  },
+  "2344": {
+   "name": "華邦電",
+   "close": 104.0,
+   "change": 0.5
+  },
+  "2317": {
+   "name": "鴻海",
+   "close": 225.5,
+   "change": -2.5
+  },
+  "2308": {
+   "name": "台達電",
+   "close": 1060.0,
+   "change": -50.0
+  },
+  "3017": {
+   "name": "奇鋐",
+   "close": 2345.0,
+   "change": -140.0
+  },
+  "2383": {
+   "name": "台光電",
+   "close": 3390.0,
+   "change": -335.0
+  },
+  "2368": {
+   "name": "金像電",
+   "close": 646.0,
+   "change": -18.0
+  },
+  "3491": {
+   "name": "昇達科",
+   "close": 1620.0,
+   "change": 20.0
+  },
+  "3576": {
+   "name": "聯合再生",
+   "close": 14.3,
+   "change": 0.15
+  },
+  "3691": {
+   "name": "碩禾",
+   "close": 131.5,
+   "change": -0.5
+  },
+  "6443": {
+   "name": "元晶",
+   "close": 24.35,
+   "change": 0.3
+  },
+  "5483": {
+   "name": "中美晶",
+   "close": 147.5,
+   "change": -2.5
+  }
+ },
+ "missing": []
+}
